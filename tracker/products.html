@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopNest — All Products</title>
+  <link rel="stylesheet" href="shop.css" />
+</head>
+<body>
+
+<div class="analytics-bar">
+  🔍 <strong>Analytics Demo</strong> — Every click &amp; page view is tracked.
+  <a href="http://localhost:3000" target="_blank">Open Dashboard →</a>
+  &nbsp;|&nbsp; Session: <code id="sid" style="font-size:0.75rem;background:#fef9c3;padding:1px 5px;border-radius:4px;"></code>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Shop<span>Nest</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-search">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Search products…" />
+      </div>
+      <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count" style="display:none">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Page header -->
+<div class="page-header">
+  <div class="container">
+    <h1>All Products</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Products</div>
+  </div>
+</div>
+
+<main class="page">
+  <div class="container">
+    <div style="padding: 2rem 0;">
+      <div class="products-layout">
+
+        <!-- Filter sidebar -->
+        <aside class="filter-panel">
+          <h3>Filters</h3>
+
+          <div class="filter-group">
+            <h4>Category</h4>
+            <label><input type="checkbox" class="cat-filter" value="Electronics" /> Electronics</label>
+            <label><input type="checkbox" class="cat-filter" value="Fashion" /> Fashion</label>
+            <label><input type="checkbox" class="cat-filter" value="Accessories" /> Accessories</label>
+            <label><input type="checkbox" class="cat-filter" value="Books" /> Books</label>
+            <label><input type="checkbox" class="cat-filter" value="Gaming" /> Gaming</label>
+            <label><input type="checkbox" class="cat-filter" value="Home &amp; Garden" /> Home &amp; Garden</label>
+            <label><input type="checkbox" class="cat-filter" value="Sports" /> Sports</label>
+            <label><input type="checkbox" class="cat-filter" value="Beauty" /> Beauty</label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Availability</h4>
+            <label><input type="checkbox" checked /> In Stock</label>
+            <label><input type="checkbox" /> On Sale</label>
+            <label><input type="checkbox" /> New Arrivals</label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Price Range</h4>
+            <div class="price-range">
+              <input type="range" id="price-range" min="0" max="200" value="200" step="5" oninput="onPriceRange(this.value)" />
+              <div class="price-labels"><span>$0</span><span id="price-val">$200</span></div>
+            </div>
+          </div>
+
+          <button class="btn btn-blue btn-sm" style="width:100%;margin-top:0.5rem;" onclick="applyFilters()">Apply Filters</button>
+          <button class="btn btn-sm" style="width:100%;margin-top:0.5rem;background:var(--bg);border:1px solid var(--border);" onclick="resetFilters()">Reset</button>
+        </aside>
+
+        <!-- Main area -->
+        <div>
+          <div class="toolbar">
+            <div class="toolbar-left">Showing <span id="count-label">12</span> products</div>
+            <div class="toolbar-right">
+              <label style="font-size:.85rem;color:var(--muted);">Sort by</label>
+              <select class="sort-select" id="sort-select" onchange="applyFilters()">
+                <option value="default">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid" id="products-grid"></div>
+          <div id="no-results" style="display:none;text-align:center;padding:3rem;color:var(--muted);">
+            No products match your filters. <a href="#" onclick="resetFilters();return false;" style="color:var(--blue);">Reset filters</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Shop<span>Nest</span></div>
+      <p class="footer-desc">Your one-stop destination for everything awesome.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul><li><a href="products.html">All Products</a></li><li><a href="about.html">About</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul><li><a href="#">Help Centre</a></li><li><a href="#">Returns</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Analytics</h4>
+      <ul><li><a href="http://localhost:3000" target="_blank">Dashboard</a></li><li><a href="http://localhost:3000/heatmap" target="_blank">Heatmap</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2024 ShopNest.</span>
+    <span>Powered by <a href="http://localhost:3000" target="_blank" style="color:#60a5fa;">CausalFunnel Analytics</a></span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="tracker.js" data-api="http://localhost:4000/api/events"></script>
+<script src="cart.js"></script>
+<script src="products-data.js"></script>
+<script>
+  var maxPrice = 200;
+
+  function onPriceRange(val) {
+    maxPrice = Number(val);
+    document.getElementById("price-val").textContent = "$" + val;
+  }
+
+  function getSelectedCats() {
+    return Array.from(document.querySelectorAll(".cat-filter:checked")).map(function(el){ return el.value; });
+  }
+
+  function applyFilters() {
+    var cats = getSelectedCats();
+    var sort = document.getElementById("sort-select").value;
+    var search = document.getElementById("search-input").value.toLowerCase();
+
+    var filtered = PRODUCTS.filter(function(p){
+      var matchCat = cats.length === 0 || cats.includes(p.category);
+      var matchPrice = p.price <= maxPrice;
+      var matchSearch = !search || p.name.toLowerCase().includes(search) || p.category.toLowerCase().includes(search);
+      return matchCat && matchPrice && matchSearch;
+    });
+
+    if (sort === "price-asc")  filtered.sort(function(a,b){ return a.price - b.price; });
+    if (sort === "price-desc") filtered.sort(function(a,b){ return b.price - a.price; });
+    if (sort === "rating")     filtered.sort(function(a,b){ return parseFloat(b.rating) - parseFloat(a.rating); });
+
+    renderProducts(filtered);
+  }
+
+  function resetFilters() {
+    document.querySelectorAll(".cat-filter").forEach(function(el){ el.checked = false; });
+    document.getElementById("price-range").value = 200;
+    document.getElementById("price-val").textContent = "$200";
+    document.getElementById("search-input").value = "";
+    document.getElementById("sort-select").value = "default";
+    maxPrice = 200;
+    renderProducts(PRODUCTS);
+  }
+
+  function renderProducts(list) {
+    var grid = document.getElementById("products-grid");
+    var noRes = document.getElementById("no-results");
+    document.getElementById("count-label").textContent = list.length;
+    if (list.length === 0) {
+      grid.innerHTML = "";
+      noRes.style.display = "block";
+      return;
+    }
+    noRes.style.display = "none";
+    grid.innerHTML = list.map(function(p){
+      return '<div class="product-card">' +
+        '<a href="product.html?id=' + p.id + '">' +
+          '<div class="card-thumb" style="background:' + p.bg + '">' +
+            p.emoji +
+            (p.badge ? '<span class="card-badge ' + p.badge + '">' + p.badge.toUpperCase() + '</span>' : '') +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-category">' + p.category + '</div>' +
+            '<div class="card-title">' + p.name + '</div>' +
+            '<div class="card-rating"><span class="stars">★★★★</span><span>' + p.rating + ' (' + p.reviews + ')</span></div>' +
+            '<div class="card-price-row">' +
+              '<span class="card-price">$' + p.price + '</span>' +
+              (p.oldPrice ? '<span class="card-price-old">$' + p.oldPrice + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+        '</a>' +
+        '<div class="card-footer">' +
+          '<button class="btn-cart" onclick="addToCart(' + p.id + ')">🛒 Add to Cart</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function addToCart(id) {
+    var p = PRODUCTS.find(function(x){ return x.id === id; });
+    if (!p) return;
+    Cart.add({ id: p.id, name: p.name, price: p.price, emoji: p.emoji });
+    Cart.showToast("✅ \"" + p.name + "\" added to cart!");
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("sid");
+    if (el && window.__CF_SESSION_ID) el.textContent = window.__CF_SESSION_ID;
+
+    // Pre-select category from URL param
+    var params = new URLSearchParams(window.location.search);
+    var cat = params.get("cat");
+    if (cat) {
+      var label = cat.charAt(0).toUpperCase() + cat.slice(1);
+      document.querySelectorAll(".cat-filter").forEach(function(el){
+        if (el.value.toLowerCase() === cat.toLowerCase()) el.checked = true;
+      });
+    }
+
+    // Search box live filter
+    document.getElementById("search-input").addEventListener("input", applyFilters);
+
+    applyFilters();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopNest — Cart</title>
+  <link rel="stylesheet" href="shop.css" />
+</head>
+<body>
+
+<div class="analytics-bar">
+  🔍 <strong>Analytics Demo</strong> — Every click &amp; page view is tracked.
+  <a href="http://localhost:3000" target="_blank">Open Dashboard →</a>
+  &nbsp;|&nbsp; Session: <code id="sid" style="font-size:0.75rem;background:#fef9c3;padding:1px 5px;border-radius:4px;"></code>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Shop<span>Nest</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count" style="display:none">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1>Your Cart</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Cart</div>
+  </div>
+</div>
+
+<main class="page">
+  <div class="container" style="padding: 2.5rem 1.5rem;">
+
+    <div id="empty-cart" style="display:none;text-align:center;padding:5rem 1rem;">
+      <div style="font-size:5rem;margin-bottom:1rem;">🛒</div>
+      <h2 style="margin-bottom:.5rem;">Your cart is empty</h2>
+      <p style="color:var(--muted);margin-bottom:1.5rem;">Looks like you haven't added anything yet.</p>
+      <a href="products.html" class="btn btn-blue">Browse Products</a>
+    </div>
+
+    <div id="cart-content" class="cart-layout">
+      <!-- Cart items -->
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <h2 style="font-size:1.1rem;font-weight:700;" id="items-heading">Items</h2>
+          <button onclick="clearCart()" style="background:none;border:none;color:var(--muted);font-size:.85rem;cursor:pointer;">Clear all</button>
+        </div>
+        <div class="cart-table" id="cart-items"></div>
+      </div>
+
+      <!-- Summary -->
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+
+        <div class="summary-line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="summary-line"><span>Shipping</span><span id="shipping">$0.00</span></div>
+        <div class="summary-line"><span>Tax (8%)</span><span id="tax">$0.00</span></div>
+
+        <div class="coupon-row">
+          <input type="text" placeholder="Coupon code" id="coupon-input" />
+          <button class="btn btn-sm btn-blue" onclick="applyCoupon()">Apply</button>
+        </div>
+        <div id="coupon-msg" style="font-size:.8rem;color:var(--green);display:none;">✅ Coupon applied! 10% off.</div>
+
+        <div class="summary-line total"><span>Total</span><span id="total">$0.00</span></div>
+
+        <button class="btn btn-blue" style="width:100%;margin-top:1rem;justify-content:center;font-size:1rem;padding:.875rem;" onclick="checkout()">
+          Checkout →
+        </button>
+        <a href="products.html" style="display:block;text-align:center;margin-top:.75rem;font-size:.85rem;color:var(--muted);">← Continue Shopping</a>
+
+        <div style="display:flex;justify-content:center;gap:1rem;margin-top:1.25rem;font-size:1.5rem;">
+          <span title="Visa">💳</span><span title="Mastercard">💳</span><span title="PayPal">🅿️</span><span title="Stripe">⚡</span>
+        </div>
+        <p style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:.5rem;">Secure SSL encrypted checkout</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Shop<span>Nest</span></div>
+      <p class="footer-desc">Your one-stop destination for everything awesome.</p>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="products.html">All Products</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Centre</a></li></ul></div>
+    <div class="footer-col"><h4>Analytics</h4><ul><li><a href="http://localhost:3000" target="_blank">Dashboard</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2024 ShopNest.</span>
+    <span>Powered by <a href="http://localhost:3000" target="_blank" style="color:#60a5fa;">CausalFunnel Analytics</a></span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="tracker.js" data-api="http://localhost:4000/api/events"></script>
+<script src="cart.js"></script>
+<script src="products-data.js"></script>
+<script>
+  var couponApplied = false;
+
+  function renderCart() {
+    var items = Cart.load();
+    var empty = document.getElementById("empty-cart");
+    var content = document.getElementById("cart-content");
+
+    if (items.length === 0) {
+      empty.style.display = "block";
+      content.style.display = "none";
+      return;
+    }
+    empty.style.display = "none";
+    content.style.display = "grid";
+
+    document.getElementById("items-heading").textContent = "Items (" + Cart.count() + ")";
+
+    document.getElementById("cart-items").innerHTML = items.map(function(item) {
+      return '<div class="cart-item">' +
+        '<div class="cart-item-thumb">' + item.emoji + '</div>' +
+        '<div>' +
+          '<div class="cart-item-name">' + item.name + '</div>' +
+          '<div class="cart-item-cat">$' + item.price.toFixed(2) + ' each</div>' +
+          '<div style="margin-top:.5rem;">' +
+            '<div class="qty-selector" style="display:inline-flex;">' +
+              '<button onclick="changeQty(' + item.id + ', -1)">−</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button onclick="changeQty(' + item.id + ', 1)">+</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cart-item-right">' +
+          '<button class="remove-btn" onclick="removeItem(' + item.id + ')">✕</button>' +
+          '<div class="cart-item-price">$' + (item.price * item.qty).toFixed(2) + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    updateTotals();
+  }
+
+  function updateTotals() {
+    var subtotal = Cart.total();
+    var shipping = subtotal >= 50 ? 0 : 4.99;
+    var discount = couponApplied ? subtotal * 0.1 : 0;
+    var taxable  = subtotal - discount;
+    var tax      = taxable * 0.08;
+    var total    = taxable + shipping + tax;
+
+    document.getElementById("subtotal").textContent = "$" + subtotal.toFixed(2);
+    document.getElementById("shipping").textContent = shipping === 0 ? "FREE 🎉" : "$" + shipping.toFixed(2);
+    document.getElementById("tax").textContent = "$" + tax.toFixed(2);
+    document.getElementById("total").textContent = "$" + total.toFixed(2);
+  }
+
+  function changeQty(id, delta) {
+    var items = Cart.load();
+    var item = items.find(function(i){ return i.id === id; });
+    if (!item) return;
+    if (item.qty + delta < 1) { removeItem(id); return; }
+    Cart.updateQty(id, item.qty + delta);
+    renderCart();
+  }
+
+  function removeItem(id) {
+    Cart.remove(id);
+    renderCart();
+    Cart.showToast("🗑️ Item removed from cart.");
+  }
+
+  function clearCart() {
+    localStorage.removeItem("cf_cart");
+    Cart.updateBadge();
+    renderCart();
+  }
+
+  function applyCoupon() {
+    var code = document.getElementById("coupon-input").value.trim().toUpperCase();
+    var msg = document.getElementById("coupon-msg");
+    if (code === "SAVE10" || code === "FREESHIP") {
+      couponApplied = true;
+      msg.style.display = "block";
+      updateTotals();
+      Cart.showToast("🎉 Coupon \"" + code + "\" applied!");
+    } else {
+      msg.textContent = "❌ Invalid coupon code.";
+      msg.style.color = "var(--red)";
+      msg.style.display = "block";
+    }
+  }
+
+  function checkout() {
+    Cart.showToast("🎉 Order placed! (Demo — no real checkout)");
+    setTimeout(function(){
+      localStorage.removeItem("cf_cart");
+      Cart.updateBadge();
+      renderCart();
+    }, 2000);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("sid");
+    if (el && window.__CF_SESSION_ID) el.textContent = window.__CF_SESSION_ID;
+    renderCart();
+  });
+</script>
+</body>
+</html>

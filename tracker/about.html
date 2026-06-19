@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopNest — About Us</title>
+  <link rel="stylesheet" href="shop.css" />
+</head>
+<body>
+
+<div class="analytics-bar">
+  🔍 <strong>Analytics Demo</strong> — Every click &amp; page view is tracked.
+  <a href="http://localhost:3000" target="_blank">Open Dashboard →</a>
+  &nbsp;|&nbsp; Session: <code id="sid" style="font-size:0.75rem;background:#fef9c3;padding:1px 5px;border-radius:4px;"></code>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Shop<span>Nest</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count" style="display:none">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1>About ShopNest</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> / About</div>
+  </div>
+</div>
+
+<main class="page">
+  <div class="container">
+
+    <!-- Mission section -->
+    <section class="section">
+      <div class="about-grid">
+        <div class="about-img">🛍️</div>
+        <div class="about-text">
+          <h2>We Make Online Shopping Better</h2>
+          <p>ShopNest was founded in 2019 with a simple mission: bring high-quality products to everyone at fair prices. We curate every item in our catalog to ensure it meets our strict quality standards.</p>
+          <p>From electronics to fashion, home decor to fitness equipment — we've got everything you need, delivered fast and hassle-free.</p>
+          <p>This store is a demo application built to showcase the <strong>CausalFunnel Analytics</strong> platform — tracking real user interactions like clicks and page views to help businesses understand their customers.</p>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem;">
+            <a href="products.html" class="btn btn-blue">Shop Now</a>
+            <a href="http://localhost:3000" target="_blank" class="btn" style="background:var(--bg);border:1px solid var(--border);">View Analytics</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-strip" style="margin-bottom:3.5rem;">
+      <div class="stat-box"><div class="val">50K+</div><div class="lbl">Happy Customers</div></div>
+      <div class="stat-box"><div class="val">1,200+</div><div class="lbl">Products</div></div>
+      <div class="stat-box"><div class="val">99.2%</div><div class="lbl">Satisfaction Rate</div></div>
+      <div class="stat-box"><div class="val">24/7</div><div class="lbl">Customer Support</div></div>
+    </div>
+
+    <!-- Values -->
+    <section class="section">
+      <div class="section-header"><h2>Why Choose ShopNest?</h2></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem;">
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.75rem;text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:.75rem;">🚚</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Fast Delivery</h3>
+          <p style="font-size:.875rem;color:var(--muted);line-height:1.6;">Free shipping on orders over $50. Express delivery available in most areas.</p>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.75rem;text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:.75rem;">🔒</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Secure Payments</h3>
+          <p style="font-size:.875rem;color:var(--muted);line-height:1.6;">SSL-encrypted checkout. We accept all major cards, PayPal, and more.</p>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.75rem;text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:.75rem;">↩️</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Easy Returns</h3>
+          <p style="font-size:.875rem;color:var(--muted);line-height:1.6;">Not happy? Return any item within 30 days for a full refund, no questions asked.</p>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.75rem;text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:.75rem;">⭐</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Quality Guarantee</h3>
+          <p style="font-size:.875rem;color:var(--muted);line-height:1.6;">Every product is hand-picked and quality-tested before it reaches our shelves.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section">
+      <div class="section-header"><h2>Meet the Team</h2></div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">👩‍💼</div>
+          <div class="team-name">Sarah Johnson</div>
+          <div class="team-role">CEO &amp; Co-founder</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👨‍💻</div>
+          <div class="team-name">Raj Patel</div>
+          <div class="team-role">CTO</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍🎨</div>
+          <div class="team-name">Emma Clarke</div>
+          <div class="team-role">Head of Design</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👨‍📊</div>
+          <div class="team-name">Aditya Kumar</div>
+          <div class="team-role">Analytics Lead</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍🔬</div>
+          <div class="team-name">Priya Sharma</div>
+          <div class="team-role">Product Manager</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👨‍🚀</div>
+          <div class="team-name">Tom Wei</div>
+          <div class="team-role">Growth Lead</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA banner -->
+    <div class="promo-banner" style="margin-bottom:3.5rem;">
+      <div>
+        <h3>Ready to Start Shopping? 🛍️</h3>
+        <p>Explore over 1,200 curated products with free shipping on orders over $50.</p>
+      </div>
+      <a href="products.html" class="btn btn-white btn-sm">Browse Products</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Shop<span>Nest</span></div>
+      <p class="footer-desc">Your one-stop destination for everything awesome.</p>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="products.html">All Products</a></li><li><a href="about.html">About</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Centre</a></li><li><a href="#">Returns</a></li></ul></div>
+    <div class="footer-col"><h4>Analytics</h4><ul><li><a href="http://localhost:3000" target="_blank">Dashboard</a></li><li><a href="http://localhost:3000/heatmap" target="_blank">Heatmap</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2024 ShopNest.</span>
+    <span>Powered by <a href="http://localhost:3000" target="_blank" style="color:#60a5fa;">CausalFunnel Analytics</a></span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="tracker.js" data-api="http://localhost:4000/api/events"></script>
+<script src="cart.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("sid");
+    if (el && window.__CF_SESSION_ID) el.textContent = window.__CF_SESSION_ID;
+  });
+</script>
+</body>
+</html>

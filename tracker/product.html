@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopNest — Product Detail</title>
+  <link rel="stylesheet" href="shop.css" />
+</head>
+<body>
+
+<div class="analytics-bar">
+  🔍 <strong>Analytics Demo</strong> — Every click &amp; page view is tracked.
+  <a href="http://localhost:3000" target="_blank">Open Dashboard →</a>
+  &nbsp;|&nbsp; Session: <code id="sid" style="font-size:0.75rem;background:#fef9c3;padding:1px 5px;border-radius:4px;"></code>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Shop<span>Nest</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count" style="display:none">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1 id="page-title">Product Detail</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> /
+      <a href="products.html">Products</a> /
+      <span id="breadcrumb-name">—</span>
+    </div>
+  </div>
+</div>
+
+<main class="page">
+  <div class="container" style="padding: 2.5rem 1.5rem;">
+
+    <div class="detail-grid" id="detail-content">
+      <!-- Filled by JS -->
+    </div>
+
+    <!-- Related products -->
+    <section class="section">
+      <div class="section-header">
+        <h2>You May Also Like</h2>
+        <a href="products.html">See all →</a>
+      </div>
+      <div class="product-grid" id="related-grid"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Shop<span>Nest</span></div>
+      <p class="footer-desc">Your one-stop destination for everything awesome.</p>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="products.html">All Products</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Centre</a></li></ul></div>
+    <div class="footer-col"><h4>Analytics</h4><ul><li><a href="http://localhost:3000" target="_blank">Dashboard</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2024 ShopNest.</span>
+    <span>Powered by <a href="http://localhost:3000" target="_blank" style="color:#60a5fa;">CausalFunnel Analytics</a></span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="tracker.js" data-api="http://localhost:4000/api/events"></script>
+<script src="cart.js"></script>
+<script src="products-data.js"></script>
+<script>
+  var qty = 1;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("sid");
+    if (el && window.__CF_SESSION_ID) el.textContent = window.__CF_SESSION_ID;
+
+    var id = parseInt(new URLSearchParams(window.location.search).get("id"));
+    var p = PRODUCTS.find(function(x){ return x.id === id; });
+
+    if (!p) {
+      document.getElementById("detail-content").innerHTML = '<p style="color:var(--muted);padding:3rem;">Product not found. <a href="products.html" style="color:var(--blue);">Back to products</a></p>';
+      return;
+    }
+
+    document.title = "ShopNest — " + p.name;
+    document.getElementById("page-title").textContent = p.name;
+    document.getElementById("breadcrumb-name").textContent = p.name;
+
+    document.getElementById("detail-content").innerHTML =
+      '<div class="detail-img-box" style="background:' + p.bg + '">' + p.emoji + '</div>' +
+      '<div>' +
+        '<div style="font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem;">' + p.category + '</div>' +
+        '<h2 class="detail-title">' + p.name + '</h2>' +
+        '<div class="detail-rating"><span class="stars">★★★★★</span> ' + p.rating + ' · ' + p.reviews + ' reviews</div>' +
+        '<div class="detail-price">$' + p.price +
+          (p.oldPrice ? ' <span class="detail-price-old">$' + p.oldPrice + '</span>' : '') +
+        '</div>' +
+        (p.oldPrice ? '<div style="font-size:.8rem;color:#16a34a;font-weight:600;margin-top:.25rem;">You save $' + (p.oldPrice - p.price).toFixed(2) + ' (' + Math.round((1 - p.price/p.oldPrice)*100) + '% off)</div>' : '') +
+        '<p class="detail-desc">' + p.desc + '</p>' +
+        '<ul class="detail-features">' + p.features.map(function(f){ return '<li>' + f + '</li>'; }).join("") + '</ul>' +
+        '<div class="detail-actions">' +
+          '<div class="qty-selector">' +
+            '<button onclick="changeQty(-1)">−</button>' +
+            '<span id="qty-display">1</span>' +
+            '<button onclick="changeQty(1)">+</button>' +
+          '</div>' +
+          '<button class="btn btn-blue" style="flex:1;" onclick="addToCart(' + p.id + ')">🛒 Add to Cart</button>' +
+          '<a href="cart.html" class="btn" style="background:var(--bg);border:1px solid var(--border);">View Cart</a>' +
+        '</div>' +
+        '<div style="margin-top:1.5rem;padding:1rem;background:var(--bg);border-radius:10px;font-size:.85rem;color:var(--muted);display:flex;gap:1.5rem;flex-wrap:wrap;">' +
+          '<span>🚚 Free shipping over $50</span>' +
+          '<span>↩️ 30-day returns</span>' +
+          '<span>🔒 Secure checkout</span>' +
+        '</div>' +
+      '</div>';
+
+    // Related products (same category, excluding current)
+    var related = PRODUCTS.filter(function(x){ return x.id !== p.id && x.category === p.category; }).slice(0, 4);
+    if (related.length < 4) {
+      related = related.concat(PRODUCTS.filter(function(x){ return x.id !== p.id && x.category !== p.category; }).slice(0, 4 - related.length));
+    }
+    document.getElementById("related-grid").innerHTML = related.map(function(r){
+      return '<div class="product-card">' +
+        '<a href="product.html?id=' + r.id + '">' +
+          '<div class="card-thumb" style="background:' + r.bg + '">' + r.emoji +
+            (r.badge ? '<span class="card-badge ' + r.badge + '">' + r.badge.toUpperCase() + '</span>' : '') +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-category">' + r.category + '</div>' +
+            '<div class="card-title">' + r.name + '</div>' +
+            '<div class="card-price-row"><span class="card-price">$' + r.price + '</span>' +
+              (r.oldPrice ? '<span class="card-price-old">$' + r.oldPrice + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+        '</a>' +
+        '<div class="card-footer"><button class="btn-cart" onclick="addToCart(' + r.id + ')">🛒 Add to Cart</button></div>' +
+      '</div>';
+    }).join("");
+  });
+
+  function changeQty(delta) {
+    qty = Math.max(1, qty + delta);
+    document.getElementById("qty-display").textContent = qty;
+  }
+
+  function addToCart(id) {
+    var p = PRODUCTS.find(function(x){ return x.id === id; });
+    if (!p) return;
+    Cart.add({ id: p.id, name: p.name, price: p.price, emoji: p.emoji, qty: (id === parseInt(new URLSearchParams(window.location.search).get("id")) ? qty : 1) });
+    Cart.showToast("✅ \"" + p.name + "\" added to cart!");
+  }
+</script>
+</body>
+</html>

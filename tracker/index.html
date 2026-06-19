@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopNest — Home</title>
+  <link rel="stylesheet" href="shop.css" />
+</head>
+<body>
+
+<!-- Analytics bar -->
+<div class="analytics-bar">
+  🔍 <strong>Analytics Demo</strong> — Every click &amp; page view is tracked.
+  <a href="http://localhost:3000" target="_blank">Open Dashboard →</a>
+  &nbsp;|&nbsp; Session: <code id="sid" style="font-size:0.75rem;background:#fef9c3;padding:1px 5px;border-radius:4px;"></code>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Shop<span>Nest</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search products…" />
+      </div>
+      <a href="cart.html" class="cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count" style="display:none">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🌞 Summer Sale — Up to 50% Off</div>
+      <h1>Discover Products You'll Love</h1>
+      <p>Curated collections, unbeatable prices, fast delivery to your door.</p>
+      <div class="hero-btns">
+        <a href="products.html" class="btn btn-white">Shop All Products</a>
+        <a href="about.html" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <div class="container">
+    <section class="section">
+      <div class="section-header">
+        <h2>Shop by Category</h2>
+        <a href="products.html">View all →</a>
+      </div>
+      <div class="categories">
+        <a href="products.html?cat=electronics" class="cat-card">
+          <div class="cat-icon">🎧</div>
+          <div class="cat-label">Electronics</div>
+        </a>
+        <a href="products.html?cat=fashion" class="cat-card">
+          <div class="cat-icon">👟</div>
+          <div class="cat-label">Fashion</div>
+        </a>
+        <a href="products.html?cat=accessories" class="cat-card">
+          <div class="cat-icon">⌚</div>
+          <div class="cat-label">Accessories</div>
+        </a>
+        <a href="products.html?cat=books" class="cat-card">
+          <div class="cat-icon">📚</div>
+          <div class="cat-label">Books</div>
+        </a>
+        <a href="products.html?cat=gaming" class="cat-card">
+          <div class="cat-icon">🎮</div>
+          <div class="cat-label">Gaming</div>
+        </a>
+        <a href="products.html?cat=home" class="cat-card">
+          <div class="cat-icon">🌿</div>
+          <div class="cat-label">Home &amp; Garden</div>
+        </a>
+        <a href="products.html?cat=sports" class="cat-card">
+          <div class="cat-icon">🏋️</div>
+          <div class="cat-label">Sports</div>
+        </a>
+        <a href="products.html?cat=beauty" class="cat-card">
+          <div class="cat-icon">💄</div>
+          <div class="cat-label">Beauty</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured products -->
+    <section class="section">
+      <div class="section-header">
+        <h2>🔥 Hot Deals</h2>
+        <a href="products.html">See all →</a>
+      </div>
+      <div class="product-grid" id="featured-grid"></div>
+    </section>
+
+    <!-- Promo banner -->
+    <div class="promo-banner" style="margin-bottom:3.5rem;">
+      <div>
+        <h3>Free Shipping on Orders Over $50 🚚</h3>
+        <p>Use code <strong>FREESHIP</strong> at checkout. Limited time only!</p>
+      </div>
+      <a href="products.html" class="btn btn-white btn-sm">Shop Now</a>
+    </div>
+
+    <!-- New arrivals -->
+    <section class="section">
+      <div class="section-header">
+        <h2>✨ New Arrivals</h2>
+        <a href="products.html">See all →</a>
+      </div>
+      <div class="product-grid" id="new-grid"></div>
+    </section>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Shop<span>Nest</span></div>
+      <p class="footer-desc">Your one-stop destination for everything awesome. Quality products, amazing prices, and fast delivery.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="products.html">All Products</a></li>
+        <li><a href="products.html?cat=electronics">Electronics</a></li>
+        <li><a href="products.html?cat=fashion">Fashion</a></li>
+        <li><a href="products.html?cat=gaming">Gaming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Centre</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2024 ShopNest. All rights reserved.</span>
+    <span>Powered by <a href="http://localhost:3000" target="_blank" style="color:#60a5fa;">CausalFunnel Analytics</a></span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="tracker.js" data-api="http://localhost:4000/api/events"></script>
+<script src="cart.js"></script>
+<script src="products-data.js"></script>
+<script>
+  // Show session ID
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("sid");
+    if (el && window.__CF_SESSION_ID) el.textContent = window.__CF_SESSION_ID;
+
+    // Render featured (hot deals)
+    var hot = PRODUCTS.filter(function(p){ return p.badge === "hot" || p.badge === "sale"; }).slice(0, 4);
+    renderGrid("featured-grid", hot);
+
+    // Render new arrivals
+    var newArr = PRODUCTS.filter(function(p){ return p.badge === "new"; }).slice(0, 4);
+    renderGrid("new-grid", newArr);
+  });
+
+  function renderGrid(containerId, items) {
+    var el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = items.map(productCard).join("");
+  }
+
+  function productCard(p) {
+    return '<div class="product-card">' +
+      '<a href="product.html?id=' + p.id + '">' +
+        '<div class="card-thumb" style="background:' + p.bg + '">' +
+          p.emoji +
+          (p.badge ? '<span class="card-badge ' + p.badge + '">' + p.badge.toUpperCase() + '</span>' : '') +
+        '</div>' +
+        '<div class="card-body">' +
+          '<div class="card-category">' + p.category + '</div>' +
+          '<div class="card-title">' + p.name + '</div>' +
+          '<div class="card-rating"><span class="stars">★★★★</span><span>' + p.rating + ' (' + p.reviews + ')</span></div>' +
+          '<div class="card-price-row">' +
+            '<span class="card-price">$' + p.price + '</span>' +
+            (p.oldPrice ? '<span class="card-price-old">$' + p.oldPrice + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+      '</a>' +
+      '<div class="card-footer">' +
+        '<button class="btn-cart" onclick="addToCart(' + p.id + ')">🛒 Add to Cart</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function addToCart(id) {
+    var p = PRODUCTS.find(function(x){ return x.id === id; });
+    if (!p) return;
+    Cart.add({ id: p.id, name: p.name, price: p.price, emoji: p.emoji });
+    Cart.showToast("✅ \"" + p.name + "\" added to cart!");
+  }
+</script>
+</body>
+</html>
